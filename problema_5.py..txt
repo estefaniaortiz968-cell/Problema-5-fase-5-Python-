@@ -1,0 +1,48 @@
+# Problema 5: Matriz de horas trabajadas
+
+# Crear la matriz con los datos de los 4 recursos
+# Cada fila contiene: Nombre, Lunes, Martes,
+# Miercoles, Jueves y Viernes
+
+matriz = [
+    ["Ana", 8, 8, 8, 8, 8],
+    ["Carlos", 9, 8, 8, 8, 9],
+    ["Maria", 7, 8, 8, 7, 8],
+    ["Pedro", 10, 9, 8, 8, 9]
+]
+
+
+# Funcion para calcular las horas y clasificar la jornada
+def calcular_jornada(recurso):
+
+    # Obtener el nombre de la persona
+    nombre = recurso[0]
+
+    # Sumar las horas trabajadas de los cinco dias
+    total_horas = sum(recurso[1:])
+
+    # Clasificar la jornada laboral
+    if total_horas > 40:
+        clasificacion = "Sobretiempo"
+    else:
+        clasificacion = "Horario estandar"
+
+    # Retornar los resultados
+    return nombre, total_horas, clasificacion
+
+
+# Mostrar los resultados
+print("REPORTE DE HORAS TRABAJADAS")
+print("------------------------------------------")
+
+# Recorrer cada fila de la matriz
+for recurso in matriz:
+
+    # Llamar a la funcion
+    nombre, total, jornada = calcular_jornada(recurso)
+
+    # Mostrar la informacion de cada persona
+    print("Nombre:", nombre)
+    print("Total de horas:", total)
+    print("Clasificacion:", jornada)
+    print("------------------------------------------")
